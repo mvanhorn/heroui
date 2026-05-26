@@ -67,13 +67,17 @@ const config: NextConfig = {
       fullUrl: true,
     },
   },
-  reactCompiler: true,
+  reactCompiler: process.env.CI !== "true",
   reactStrictMode: true,
   async redirects() {
     return getRedirects();
   },
   async rewrites() {
     return [
+      {
+        destination: "/llms.mdx/:lang/:path*",
+        source: "/:lang(en|cn)/docs/:path*.mdx",
+      },
       {
         destination: "/llms.mdx/:path*",
         source: "/docs/:path*.mdx",
