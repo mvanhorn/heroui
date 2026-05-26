@@ -1,5 +1,6 @@
 import type {NextConfig} from "next";
 
+import {initOpenNextCloudflareForDev} from "@opennextjs/cloudflare";
 import {createMDX} from "fumadocs-mdx/next";
 
 import {getRedirects} from "./next-redirects";
@@ -86,5 +87,10 @@ const config: NextConfig = {
     ignoreBuildErrors: true,
   },
 };
+
+// Enables Cloudflare bindings (R2, KV, Images, etc.) during `next dev`
+// so the dev environment matches the deployed Worker runtime.
+// https://opennext.js.org/cloudflare/get-started#12-develop-locally
+initOpenNextCloudflareForDev();
 
 export default withMDX(config);

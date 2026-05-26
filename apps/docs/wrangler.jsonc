@@ -1,0 +1,48 @@
+/**
+ * Wrangler configuration for deploying @heroui/docs to Cloudflare Workers
+ * via @opennextjs/cloudflare.
+ *
+ * Docs: https://opennext.js.org/cloudflare/get-started
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "heroui-docs",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-05-01",
+  "compatibility_flags": [
+    // Enable Node.js APIs (required by @opennextjs/cloudflare)
+    // https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility-flag
+    "nodejs_compat",
+    // Disallow fetches to internal/private URLs
+    // https://developers.cloudflare.com/workers/configuration/compatibility-flags/#global-fetch-strictly-public
+    "global_fetch_strictly_public",
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "heroui-docs",
+    },
+  ],
+  // Enable Cloudflare image optimization
+  // https://opennext.js.org/cloudflare/howtos/image
+  "images": {
+    "binding": "IMAGES",
+  },
+  // To enable Next.js incremental cache (ISR / fetch cache) with R2,
+  // create an R2 bucket and uncomment the binding below.
+  // https://opennext.js.org/cloudflare/caching
+  //
+  // "r2_buckets": [
+  //   {
+  //     "binding": "NEXT_INC_CACHE_R2_BUCKET",
+  //     "bucket_name": "heroui-docs-cache"
+  //   }
+  // ]
+}

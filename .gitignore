@@ -19,6 +19,12 @@ coverage.json
 out
 .vercel
 
+# cloudflare / opennext
+.open-next
+.wrangler
+.dev.vars
+cloudflare-env.d.ts
+
 # production
 build
 dist
