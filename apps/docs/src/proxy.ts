@@ -81,6 +81,8 @@ export function proxy(request: NextRequest) {
   return addHomepageDiscoveryHeaders(NextResponse.next(), pathname);
 }
 
+export const runtime = "edge";
+
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
