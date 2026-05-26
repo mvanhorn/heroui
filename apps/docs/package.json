@@ -76,6 +76,7 @@
   "devDependencies": {
     "@heroui/standard": "workspace:*",
     "@heroui/styles": "workspace:*",
+    "@opennextjs/cloudflare": "1.19.11",
     "@tailwindcss/postcss": "4.3.0",
     "@types/color-convert": "2.0.4",
     "@types/culori": "4.0.1",
