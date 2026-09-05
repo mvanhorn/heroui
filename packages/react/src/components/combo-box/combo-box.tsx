@@ -10,6 +10,7 @@ import type {ComboBoxValueRenderProps} from "react-aria-components/ComboBox";
 import {comboBoxVariants} from "@heroui/styles";
 import React, {Children, createContext, isValidElement, use} from "react";
 import {useIsHidden} from "react-aria/private/collections/Hidden";
+import {usePreventScroll} from "react-aria/usePreventScroll";
 import {Button} from "react-aria-components/Button";
 import {
   ComboBox as ComboBoxPrimitive,
@@ -61,6 +62,12 @@ interface ComboBoxRootProps<T extends object, M extends "single" | "multiple" = 
   variant?: "primary" | "secondary";
 }
 
+const ComboBoxScrollLock = ({isOpen}: {isOpen: boolean}) => {
+  usePreventScroll({isDisabled: !isOpen});
+
+  return null;
+};
+
 const ComboBoxRoot = <T extends object = object, M extends "single" | "multiple" = "single">({
   children,
   className,
@@ -80,7 +87,12 @@ const ComboBoxRoot = <T extends object = object, M extends "single" | "multiple"
           {...props}
           className={composeTwRenderProps(className, slots?.base())}
         >
-          {(values) => <>{typeof children === "function" ? children(values) : children}</>}
+          {(values) => (
+            <>
+              <ComboBoxScrollLock isOpen={values.isOpen} />
+              {typeof children === "function" ? children(values) : children}
+            </>
+          )}
         </ComboBoxPrimitive>
       </ComboBoxContext>
     </FieldSlotsGate>
